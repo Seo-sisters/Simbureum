@@ -184,6 +184,20 @@ img{-webkit-user-drag:none;pointer-events:none}
 @keyframes fadein{from{opacity:0}to{opacity:1}}
 #edText{left:50%;transform:translateX(-50%);top:860px;font-size:38px;cursor:default}
 
+/* ===== 5차: 계절 ===== */
+.dlgPanel{position:absolute;left:300px;top:748px;width:1350px;height:172px;background:#fff6e6;border:7px solid #6b3f22;border-radius:30px;box-shadow:inset 0 -10px 0 #f6e2c4,0 8px 0 rgba(92,52,30,.25);display:none}
+.season-on .dlgPanel{display:block}
+.spk{position:absolute;width:64px;height:64px;border-radius:50%;background:#fff3de;border:4px solid #5c341e;font-size:32px;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:30;box-shadow:0 4px 0 rgba(92,52,30,.25)}
+.spk:active{transform:translateY(3px)}
+#seasonScr{background:linear-gradient(#bfe6ff,#fff3e6)}
+.sstrip{position:absolute;left:0;top:330px;width:1672px;height:230px;object-fit:cover;image-rendering:pixelated}
+#ssTitle{left:50%;transform:translateX(-50%);top:120px;font-size:64px;padding:14px 56px;cursor:default}
+#ssDad{left:50%;transform:translateX(-50%);top:640px;font-size:38px;cursor:default}
+#ssNext{left:50%;transform:translateX(-50%);top:780px;font-size:36px}
+#momText{position:absolute;left:120px;top:690px;width:1430px;text-align:center;font-size:44px;color:#54301c;display:none}
+#momBtn{left:50%;transform:translateX(-50%);top:790px;font-size:38px;display:none}
+#catchTitle{left:50%;transform:translateX(-50%);top:26px;font-size:42px;cursor:default}
+#catchBack{left:50%;transform:translateX(-50%);top:830px;font-size:38px}
 /* ===== 4차 ===== */
 #wx{position:absolute;inset:0;pointer-events:none;z-index:900;overflow:hidden}
 #wxTint{position:absolute;inset:0;pointer-events:none;background:rgba(60,80,125,.24);display:none;z-index:2}
@@ -199,8 +213,8 @@ img{-webkit-user-drag:none;pointer-events:none}
 #stampOv>img{position:absolute;left:246px;top:138px;width:1180px}
 #stampMsg{left:50%;transform:translateX(-50%);top:110px;font-size:38px;cursor:default;z-index:5}
 #stampOk{left:50%;transform:translateX(-50%);top:760px;font-size:36px;display:none;z-index:5}
-.nbtn{position:absolute;transform:translate(-50%,-50%);display:flex;cursor:pointer;pointer-events:auto}
-.nbtn img{width:120px;margin:0 -6px;pointer-events:none}
+.nbtn{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;cursor:pointer;pointer-events:auto}
+.nbtn img{margin:0 -3px;pointer-events:none}
 .nbtn:active{transform:translate(-50%,-46%)}
 .nbtn.no{opacity:.35;pointer-events:none}
 #cAnsBox{position:absolute;display:flex;transform:translate(-50%,-50%)}
@@ -221,13 +235,15 @@ img{-webkit-user-drag:none;pointer-events:none}
   </section>
 
   <section class="screen" id="house">
-    <img class="bg" data-src="bg_house" alt="">
+    <img class="bg sbg" data-sk="house" alt="">
+    <div class="dlgPanel"></div>
+    <div class="spk" id="dadSpeak" style="left:1570px;top:660px">🔊</div>
     <div id="dadLine"><img id="dadIcon" alt=""><img id="dadIcon2" alt=""><span id="dadText"></span></div>
     <div class="btnimg" id="goBtn" role="button" aria-label="다녀올게요"><img class="px" data-src="btn_go" alt=""></div>
   </section>
 
   <section class="screen" id="town">
-    <img class="bg" id="townBg" data-src="bg_town" alt="">
+    <img class="bg sbg" id="townBg" data-sk="town" alt="">
     <div id="wxTint"></div>
     <div id="feet"></div>
     <div id="shops"></div>
@@ -255,7 +271,8 @@ img{-webkit-user-drag:none;pointer-events:none}
   </section>
 
   <section class="screen" id="reward">
-    <img class="bg" data-src="bg_reward" alt="">
+    <img class="bg sbg" data-sk="reward" alt="">
+    <div class="dlgPanel"></div>
     <img id="rwGlow" data-src="fx_glow" alt="">
     <div id="rwCoins"></div>
     <img id="rwItem" alt="">
@@ -264,6 +281,15 @@ img{-webkit-user-drag:none;pointer-events:none}
     <div id="stampOv"><img data-src="bg_stamp" alt=""><div id="stampSlots"></div><div id="stampCard"></div><div class="pill" id="stampMsg"></div><div class="pill green" id="stampOk">좋아요!</div></div>
     <div class="btnimg" id="moreBtn" role="button" aria-label="심부름 더하기"><img class="px" data-src="btn_more" alt=""></div>
     <div class="btnimg" id="giftBtn" role="button" aria-label="선물가게 가기"><img class="px" data-src="btn_gift" alt=""></div>
+  </section>
+
+  <!-- 계절이 바뀌어요 -->
+  <section class="screen" id="seasonScr">
+    <img class="sstrip" id="ssOld" alt="">
+    <img class="sstrip" id="ssNew" alt="">
+    <div class="pill pink" id="ssTitle"></div>
+    <div class="pill" id="ssDad"></div>
+    <div class="pill green" id="ssNext" style="display:none">심부름 하러 가요 →</div>
   </section>
 
   <!-- 게임 꺼짐 -->
@@ -275,7 +301,7 @@ img{-webkit-user-drag:none;pointer-events:none}
 
   <!-- ========== 6. 선물가게 ========== -->
   <section class="screen" id="giftshop">
-    <img class="bg" data-src="bg_gift" alt="">
+    <img class="bg sbg" data-sk="gift" alt="">
     <div class="petals"></div>
     <div class="station-sign" style="left:163px;top:190px">카드 사기</div>
     <div class="station-sign" style="left:832px;top:150px">별사탕 <img class="px" data-src="coin_star" alt="">×2</div>
@@ -346,9 +372,8 @@ img{-webkit-user-drag:none;pointer-events:none}
 
   <!-- 별사탕 한 봉지 -->
   <section class="screen" id="candy">
-    <img class="bg" data-src="bg_candy" alt="">
-    <div class="pill" id="cQ"></div>
-    <img id="cBag" data-src="candy_bag" style="position:absolute;left:285px;top:318px;width:470px" alt="">
+    <img class="bg sbg" data-sk="candy" alt="">
+    <div class="pill" id="cQ" style="top:50px"></div>
     <div id="cStars"></div>
     <div id="cEqn"></div>
     <div id="cBtns"></div>
@@ -360,7 +385,7 @@ img{-webkit-user-drag:none;pointer-events:none}
 
   <!-- 장난감 낚시 -->
   <section class="screen" id="fishing">
-    <img class="bg" data-src="bg_fishing" alt="">
+    <img class="bg sbg" data-sk="fishing" alt="">
     <div id="fLine"></div>
     <div id="fishLayer"></div>
     <img class="px" id="bobber" data-src="fx_bobber" style="position:absolute;left:805px;top:560px;width:63px" alt="">
@@ -372,19 +397,22 @@ img{-webkit-user-drag:none;pointer-events:none}
   <!-- 낚시 결과 -->
   <section class="screen" id="catch">
     <img class="bg" id="catchBg" alt="">
-    <div class="hot" id="catchBack"></div>
+    <div class="pill" id="catchTitle"></div>
+    <div class="pill pink" id="catchBack">선물가게로 →</div>
   </section>
 
   <!-- 엄마가 찾으러 왔어요 -->
   <section class="screen" id="mom">
-    <img class="bg" data-src="bg_mom" alt="">
+    <img class="bg sbg" data-sk="mom" alt="">
     <div class="petals"></div>
+    <div id="momText">얘들아~ 재밌게 놀았니? 이제 집에 가자!</div>
+    <div class="pill green" id="momBtn">집에 가요 →</div>
     <div class="hot" id="momGo" style="left:501px;top:813px;width:684px;height:107px;border-radius:50px;animation:glow 1.6s ease-in-out infinite"></div>
   </section>
 
   <!-- 집에 가는 길 -->
   <section class="screen" id="homeway">
-    <img class="bg" data-src="bg_homeway" alt="">
+    <img class="bg sbg" data-sk="homeway" alt="">
     <div class="petals"></div>
     <div class="pill green" id="hwMore" style="left:1250px;top:840px">심부름 더 하기</div>
   </section>
@@ -421,7 +449,7 @@ img{-webkit-user-drag:none;pointer-events:none}
 <script>
 {
 /* ============ 에셋 경로 (나중에 묶음/암호화로 바꿀 때 이 함수만 교체) ============ */
-const FILES = {"bg_album":"bg_album.webp","bg_candy":"bg_candy.webp","bg_catch_boot":"bg_catch_boot.webp","bg_catch_goldfish":"bg_catch_goldfish.webp","bg_catch_puffer":"bg_catch_puffer.webp","bg_ending_cards":"bg_ending_cards.webp","bg_ending_sleep":"bg_ending_sleep.webp","bg_ending_walk":"bg_ending_walk.webp","bg_fishing":"bg_fishing.webp","bg_gift":"bg_gift.webp","bg_gotcard":"bg_gotcard.webp","bg_homeway":"bg_homeway.webp","bg_house":"bg_house.webp","bg_mom":"bg_mom.webp","bg_off":"bg_off.webp","bg_options":"bg_options.webp","bg_quiz":"bg_quiz.webp","bg_reward":"bg_reward.webp","bg_shop_bakery":"bg_shop_bakery.webp","bg_shop_clothes":"bg_shop_clothes.webp","bg_shop_restaurant":"bg_shop_restaurant.webp","bg_shop_stationery":"bg_shop_stationery.webp","bg_shop_veggie":"bg_shop_veggie.webp","bg_stamp":"bg_stamp.webp","bg_title":"bg_title.webp","bg_town":"bg_town.webp","bg_town_winter":"bg_town_winter.webp","btn_gift":"btn_gift.png","btn_go":"btn_go.png","btn_more":"btn_more.png","btn_order":"btn_order.png","btn_pink_shop":"btn_pink_shop.png","btn_purple_book":"btn_purple_book.png","candy_bag":"candy_bag.webp","candy_blue":"candy_blue.png","candy_green":"candy_green.png","candy_pink":"candy_pink.png","candy_purple":"candy_purple.png","candy_yellow":"candy_yellow.png","card_back":"card_back.png","card_bomi":"card_bomi.webp","card_chef":"card_chef.webp","card_cookie":"card_cookie.webp","card_frame":"card_frame.png","card_lora":"card_lora.webp","card_luna":"card_luna.webp","card_nabi":"card_nabi.webp","card_ribbon":"card_ribbon.webp","card_saessak":"card_saessak.webp","card_woozoo":"card_woozoo.webp","card_yeonpil":"card_yeonpil.webp","coin_star":"coin_star.png","friend_ask":"friend_ask.webp","friend_cat":"friend_cat.webp","friend_thanks":"friend_thanks.webp","fx_bobber":"fx_bobber.png","fx_fish_blue":"fx_fish_blue.png","fx_fish_green":"fx_fish_green.png","fx_fish_red":"fx_fish_red.png","fx_fish_yellow":"fx_fish_yellow.png","fx_footprint":"fx_footprint.png","fx_glow":"fx_glow.webp","fx_leaf_brown":"fx_leaf_brown.png","fx_leaf_maple":"fx_leaf_maple.png","fx_petal":"fx_petal.png","fx_rain":"fx_rain.png","fx_snow":"fx_snow.png","fx_snowball":"fx_snowball.png","fx_sparkle":"fx_sparkle.png","fx_splash":"fx_splash.png","fx_steam":"fx_steam.png","fx_trail":"fx_trail.png","gkids_back1":"gkids_back1.webp","gkids_back2":"gkids_back2.webp","gkids_back3":"gkids_back3.webp","gkids_back4":"gkids_back4.webp","gkids_front1":"gkids_front1.webp","gkids_front2":"gkids_front2.webp","gkids_front3":"gkids_front3.webp","gkids_front4":"gkids_front4.webp","gkids_left1":"gkids_left1.webp","gkids_left2":"gkids_left2.webp","gkids_left3":"gkids_left3.webp","gkids_left4":"gkids_left4.webp","gkids_right1":"gkids_right1.webp","gkids_right2":"gkids_right2.webp","gkids_right3":"gkids_right3.webp","gkids_right4":"gkids_right4.webp","icon_180":"icon_180.png","icon_192":"icon_192.png","icon_512":"icon_512.png","icon_album":"icon_album.png","icon_giftbox":"icon_giftbox.png","item_candy":"item_candy.webp","item_carrot":"item_carrot.webp","item_chocolate":"item_chocolate.webp","item_cookie":"item_cookie.webp","item_cucumber":"item_cucumber.webp","item_eggplant":"item_eggplant.webp","item_eraser":"item_eraser.webp","item_hat":"item_hat.webp","item_notebook":"item_notebook.webp","item_omurice":"item_omurice.webp","item_pencil":"item_pencil.webp","item_shirt":"item_shirt.webp","item_socks":"item_socks.webp","item_spaghetti":"item_spaghetti.webp","item_udon":"item_udon.webp","kids_back1":"kids_back1.webp","kids_back2":"kids_back2.webp","kids_back3":"kids_back3.webp","kids_back4":"kids_back4.webp","kids_front1":"kids_front1.webp","kids_front2":"kids_front2.webp","kids_front3":"kids_front3.webp","kids_front4":"kids_front4.webp","kids_left1":"kids_left1.webp","kids_left2":"kids_left2.webp","kids_left3":"kids_left3.webp","kids_left4":"kids_left4.webp","kids_right1":"kids_right1.webp","kids_right2":"kids_right2.webp","kids_right3":"kids_right3.webp","kids_right4":"kids_right4.webp","kidsact_01":"kidsact_01.webp","kidsact_06":"kidsact_06.webp","kidsact_10":"kidsact_10.webp","kidsact_11":"kidsact_11.webp","lost_ball":"lost_ball.webp","lost_bunny":"lost_bunny.webp","lost_hat":"lost_hat.webp","mom_back1":"mom_back1.webp","mom_back2":"mom_back2.webp","mom_back3":"mom_back3.webp","mom_back4":"mom_back4.webp","mom_call":"mom_call.webp","mom_left1":"mom_left1.webp","mom_left2":"mom_left2.webp","mom_left3":"mom_left3.webp","mom_left4":"mom_left4.webp","mom_reach":"mom_reach.webp","mom_right1":"mom_right1.webp","mom_right2":"mom_right2.webp","mom_right3":"mom_right3.webp","mom_right4":"mom_right4.webp","npc_bakery_bye":"npc_bakery_bye.webp","npc_bakery_coin":"npc_bakery_coin.webp","npc_bakery_greet":"npc_bakery_greet.webp","npc_bakery_hand":"npc_bakery_hand.webp","npc_bakery_idle":"npc_bakery_idle.webp","npc_chef_box":"npc_chef_box.webp","npc_chef_bye":"npc_chef_bye.webp","npc_chef_hand":"npc_chef_hand.webp","npc_chef_idle":"npc_chef_idle.webp","npc_chef_note":"npc_chef_note.webp","npc_clothes_bye":"npc_clothes_bye.webp","npc_clothes_coin":"npc_clothes_coin.webp","npc_clothes_greet":"npc_clothes_greet.webp","npc_clothes_hand":"npc_clothes_hand.webp","npc_clothes_idle":"npc_clothes_idle.webp","npc_stationery_bye":"npc_stationery_bye.webp","npc_stationery_coin":"npc_stationery_coin.webp","npc_stationery_greet":"npc_stationery_greet.webp","npc_stationery_hand":"npc_stationery_hand.webp","npc_stationery_idle":"npc_stationery_idle.webp","npc_veggie_bye":"npc_veggie_bye.webp","npc_veggie_coin":"npc_veggie_coin.webp","npc_veggie_greet":"npc_veggie_greet.webp","npc_veggie_hand":"npc_veggie_hand.webp","npc_veggie_idle":"npc_veggie_idle.webp","num_0":"num_0.png","num_1":"num_1.png","num_2":"num_2.png","num_3":"num_3.png","num_4":"num_4.png","num_5":"num_5.png","num_6":"num_6.png","num_7":"num_7.png","num_8":"num_8.png","num_9":"num_9.png","num_blank":"num_blank.png","op_equals":"op_equals.png","op_minus":"op_minus.png","op_plus":"op_plus.png","rkids_back1":"rkids_back1.webp","rkids_back2":"rkids_back2.webp","rkids_back3":"rkids_back3.webp","rkids_back4":"rkids_back4.webp","rkids_front1":"rkids_front1.webp","rkids_front2":"rkids_front2.webp","rkids_front3":"rkids_front3.webp","rkids_front4":"rkids_front4.webp","rkids_left1":"rkids_left1.webp","rkids_left2":"rkids_left2.webp","rkids_left3":"rkids_left3.webp","rkids_left4":"rkids_left4.webp","rkids_right1":"rkids_right1.webp","rkids_right2":"rkids_right2.webp","rkids_right3":"rkids_right3.webp","rkids_right4":"rkids_right4.webp","sign_home":"sign_home.png","ui_arrow":"ui_arrow.png","ui_basket_btn":"ui_basket_btn.png","ui_check":"ui_check.png","ui_lock":"ui_lock.png","ui_quest_panel":"ui_quest_panel.png","ui_ribbon":"ui_ribbon.png","ui_stamp":"ui_stamp.png","wact_back":"wact_back.webp","wact_back2":"wact_back2.webp","wact_catch":"wact_catch.webp","wact_cheer":"wact_cheer.webp","wact_holdcard":"wact_holdcard.webp","wact_point":"wact_point.webp","wact_pointcard":"wact_pointcard.webp","wact_reach":"wact_reach.webp","wact_walk":"wact_walk.webp","wkids_back1":"wkids_back1.webp","wkids_back2":"wkids_back2.webp","wkids_back3":"wkids_back3.webp","wkids_back4":"wkids_back4.webp","wkids_front1":"wkids_front1.webp","wkids_front2":"wkids_front2.webp","wkids_front3":"wkids_front3.webp","wkids_front4":"wkids_front4.webp","wkids_left1":"wkids_left1.webp","wkids_left2":"wkids_left2.webp","wkids_left3":"wkids_left3.webp","wkids_left4":"wkids_left4.webp","wkids_right1":"wkids_right1.webp","wkids_right2":"wkids_right2.webp","wkids_right3":"wkids_right3.webp","wkids_right4":"wkids_right4.webp"};
+const FILES = {"aA_bye":"aA_bye.webp","aA_pay":"aA_pay.webp","aA_put":"aA_put.webp","aA_recv":"aA_recv.webp","aS_bye":"aS_bye.webp","aS_pay":"aS_pay.webp","aS_put":"aS_put.webp","aS_recv":"aS_recv.webp","aW_bye":"aW_bye.webp","aW_pay":"aW_pay.webp","aW_put":"aW_put.webp","aW_recv":"aW_recv.webp","bg_album":"bg_album.webp","bg_ending_cards":"bg_ending_cards.webp","bg_ending_sleep":"bg_ending_sleep.webp","bg_ending_walk":"bg_ending_walk.webp","bg_gotcard":"bg_gotcard.webp","bg_off":"bg_off.webp","bg_options":"bg_options.webp","bg_quiz":"bg_quiz.webp","bg_stamp":"bg_stamp.webp","bg_title":"bg_title.webp","btn_gift":"btn_gift.png","btn_go":"btn_go.png","btn_more":"btn_more.png","btn_order":"btn_order.png","btn_pink_shop":"btn_pink_shop.png","btn_purple_book":"btn_purple_book.png","candy_autumn":"candy_autumn.webp","candy_blue":"candy_blue.png","candy_green":"candy_green.png","candy_pink":"candy_pink.png","candy_purple":"candy_purple.png","candy_spring":"candy_spring.webp","candy_summer":"candy_summer.webp","candy_winter":"candy_winter.webp","candy_yellow":"candy_yellow.png","card_autumn":"card_autumn.webp","card_back":"card_back.png","card_bomi":"card_bomi.webp","card_chef":"card_chef.webp","card_cookie":"card_cookie.webp","card_frame":"card_frame.png","card_lora":"card_lora.webp","card_luna":"card_luna.webp","card_nabi":"card_nabi.webp","card_ribbon":"card_ribbon.webp","card_saessak":"card_saessak.webp","card_spring":"card_spring.webp","card_summer":"card_summer.webp","card_winter":"card_winter.webp","card_woozoo":"card_woozoo.webp","card_yeonpil":"card_yeonpil.webp","catch_boot_autumn":"catch_boot_autumn.webp","catch_boot_spring":"catch_boot_spring.webp","catch_boot_summer":"catch_boot_summer.webp","catch_boot_winter":"catch_boot_winter.webp","catch_goldfish_autumn":"catch_goldfish_autumn.webp","catch_goldfish_spring":"catch_goldfish_spring.webp","catch_goldfish_summer":"catch_goldfish_summer.webp","catch_goldfish_winter":"catch_goldfish_winter.webp","catch_puffer_autumn":"catch_puffer_autumn.webp","catch_puffer_spring":"catch_puffer_spring.webp","catch_puffer_summer":"catch_puffer_summer.webp","catch_puffer_winter":"catch_puffer_winter.webp","cheer_autumn":"cheer_autumn.webp","cheer_spring":"cheer_spring.webp","cheer_summer":"cheer_summer.webp","cheer_winter":"cheer_winter.webp","coin_star":"coin_star.png","fishing_autumn":"fishing_autumn.webp","fishing_spring":"fishing_spring.webp","fishing_summer":"fishing_summer.webp","fishing_winter":"fishing_winter.webp","frL_ask":"frL_ask.webp","frL_catask":"frL_catask.webp","frL_catjoy":"frL_catjoy.webp","frL_joy":"frL_joy.webp","frS_ask":"frS_ask.webp","frS_catask":"frS_catask.webp","frS_catjoy":"frS_catjoy.webp","frS_joy":"frS_joy.webp","fx_bobber":"fx_bobber.png","fx_fish_blue":"fx_fish_blue.png","fx_fish_green":"fx_fish_green.png","fx_fish_red":"fx_fish_red.png","fx_fish_yellow":"fx_fish_yellow.png","fx_footprint":"fx_footprint.png","fx_glow":"fx_glow.webp","fx_leaf_brown":"fx_leaf_brown.png","fx_leaf_maple":"fx_leaf_maple.png","fx_petal":"fx_petal.png","fx_rain":"fx_rain.png","fx_snow":"fx_snow.png","fx_snowball":"fx_snowball.png","fx_sparkle":"fx_sparkle.png","fx_splash":"fx_splash.png","fx_steam":"fx_steam.png","fx_trail":"fx_trail.png","gift_autumn":"gift_autumn.webp","gift_spring":"gift_spring.webp","gift_summer":"gift_summer.webp","gift_winter":"gift_winter.webp","homeway_autumn":"homeway_autumn.webp","homeway_spring":"homeway_spring.webp","homeway_summer":"homeway_summer.webp","homeway_winter":"homeway_winter.webp","house_autumn":"house_autumn.webp","house_spring":"house_spring.webp","house_summer":"house_summer.webp","house_winter":"house_winter.webp","icon_180":"icon_180.png","icon_192":"icon_192.png","icon_512":"icon_512.png","icon_album":"icon_album.png","icon_giftbox":"icon_giftbox.png","item_candy":"item_candy.webp","item_carrot":"item_carrot.webp","item_chocolate":"item_chocolate.webp","item_cookie":"item_cookie.webp","item_cucumber":"item_cucumber.webp","item_eggplant":"item_eggplant.webp","item_eraser":"item_eraser.webp","item_hat":"item_hat.webp","item_notebook":"item_notebook.webp","item_omurice":"item_omurice.webp","item_pencil":"item_pencil.webp","item_shirt":"item_shirt.webp","item_socks":"item_socks.webp","item_spaghetti":"item_spaghetti.webp","item_udon":"item_udon.webp","kA_back1":"kA_back1.webp","kA_back2":"kA_back2.webp","kA_back3":"kA_back3.webp","kA_back4":"kA_back4.webp","kA_front1":"kA_front1.webp","kA_front2":"kA_front2.webp","kA_front3":"kA_front3.webp","kA_front4":"kA_front4.webp","kA_left1":"kA_left1.webp","kA_left2":"kA_left2.webp","kA_left3":"kA_left3.webp","kA_left4":"kA_left4.webp","kA_right1":"kA_right1.webp","kA_right2":"kA_right2.webp","kA_right3":"kA_right3.webp","kA_right4":"kA_right4.webp","kS_back1":"kS_back1.webp","kS_back2":"kS_back2.webp","kS_back3":"kS_back3.webp","kS_back4":"kS_back4.webp","kS_front1":"kS_front1.webp","kS_front2":"kS_front2.webp","kS_front3":"kS_front3.webp","kS_front4":"kS_front4.webp","kS_left1":"kS_left1.webp","kS_left2":"kS_left2.webp","kS_left3":"kS_left3.webp","kS_left4":"kS_left4.webp","kS_right1":"kS_right1.webp","kS_right2":"kS_right2.webp","kS_right3":"kS_right3.webp","kS_right4":"kS_right4.webp","kW_back1":"kW_back1.webp","kW_back2":"kW_back2.webp","kW_back3":"kW_back3.webp","kW_back4":"kW_back4.webp","kW_front1":"kW_front1.webp","kW_front2":"kW_front2.webp","kW_front3":"kW_front3.webp","kW_front4":"kW_front4.webp","kW_left1":"kW_left1.webp","kW_left2":"kW_left2.webp","kW_left3":"kW_left3.webp","kW_left4":"kW_left4.webp","kW_right1":"kW_right1.webp","kW_right2":"kW_right2.webp","kW_right3":"kW_right3.webp","kW_right4":"kW_right4.webp","kids_back1":"kids_back1.webp","kids_back2":"kids_back2.webp","kids_back3":"kids_back3.webp","kids_back4":"kids_back4.webp","kids_front1":"kids_front1.webp","kids_front2":"kids_front2.webp","kids_front3":"kids_front3.webp","kids_front4":"kids_front4.webp","kids_left1":"kids_left1.webp","kids_left2":"kids_left2.webp","kids_left3":"kids_left3.webp","kids_left4":"kids_left4.webp","kids_right1":"kids_right1.webp","kids_right2":"kids_right2.webp","kids_right3":"kids_right3.webp","kids_right4":"kids_right4.webp","kidsact_01":"kidsact_01.webp","kidsact_06":"kidsact_06.webp","kidsact_10":"kidsact_10.webp","kidsact_11":"kidsact_11.webp","lost_ball":"lost_ball.webp","lost_bunny":"lost_bunny.webp","lost_hat":"lost_hat.webp","mom_autumn":"mom_autumn.webp","mom_back1":"mom_back1.webp","mom_back2":"mom_back2.webp","mom_back3":"mom_back3.webp","mom_back4":"mom_back4.webp","mom_call":"mom_call.webp","mom_left1":"mom_left1.webp","mom_left2":"mom_left2.webp","mom_left3":"mom_left3.webp","mom_left4":"mom_left4.webp","mom_reach":"mom_reach.webp","mom_right1":"mom_right1.webp","mom_right2":"mom_right2.webp","mom_right3":"mom_right3.webp","mom_right4":"mom_right4.webp","mom_spring":"mom_spring.webp","mom_summer":"mom_summer.webp","mom_winter":"mom_winter.webp","momw_back1":"momw_back1.webp","momw_back2":"momw_back2.webp","momw_back3":"momw_back3.webp","momw_back4":"momw_back4.webp","momw_call":"momw_call.webp","momw_left1":"momw_left1.webp","momw_left2":"momw_left2.webp","momw_left3":"momw_left3.webp","momw_left4":"momw_left4.webp","momw_reach":"momw_reach.webp","momw_right1":"momw_right1.webp","momw_right2":"momw_right2.webp","momw_right3":"momw_right3.webp","momw_right4":"momw_right4.webp","npc_bakery_bye":"npc_bakery_bye.webp","npc_bakery_coin":"npc_bakery_coin.webp","npc_bakery_greet":"npc_bakery_greet.webp","npc_bakery_hand":"npc_bakery_hand.webp","npc_bakery_idle":"npc_bakery_idle.webp","npc_chef_box":"npc_chef_box.webp","npc_chef_bye":"npc_chef_bye.webp","npc_chef_hand":"npc_chef_hand.webp","npc_chef_idle":"npc_chef_idle.webp","npc_chef_note":"npc_chef_note.webp","npc_clothes_bye":"npc_clothes_bye.webp","npc_clothes_coin":"npc_clothes_coin.webp","npc_clothes_greet":"npc_clothes_greet.webp","npc_clothes_hand":"npc_clothes_hand.webp","npc_clothes_idle":"npc_clothes_idle.webp","npc_stationery_bye":"npc_stationery_bye.webp","npc_stationery_coin":"npc_stationery_coin.webp","npc_stationery_greet":"npc_stationery_greet.webp","npc_stationery_hand":"npc_stationery_hand.webp","npc_stationery_idle":"npc_stationery_idle.webp","npc_veggie_bye":"npc_veggie_bye.webp","npc_veggie_coin":"npc_veggie_coin.webp","npc_veggie_greet":"npc_veggie_greet.webp","npc_veggie_hand":"npc_veggie_hand.webp","npc_veggie_idle":"npc_veggie_idle.webp","num_0":"num_0.png","num_1":"num_1.png","num_2":"num_2.png","num_3":"num_3.png","num_4":"num_4.png","num_5":"num_5.png","num_6":"num_6.png","num_7":"num_7.png","num_8":"num_8.png","num_9":"num_9.png","num_blank":"num_blank.png","op_equals":"op_equals.png","op_minus":"op_minus.png","op_plus":"op_plus.png","rA_back1":"rA_back1.webp","rA_back2":"rA_back2.webp","rA_back3":"rA_back3.webp","rA_back4":"rA_back4.webp","rA_front1":"rA_front1.webp","rA_front2":"rA_front2.webp","rA_front3":"rA_front3.webp","rA_front4":"rA_front4.webp","rA_left1":"rA_left1.webp","rA_left2":"rA_left2.webp","rA_left3":"rA_left3.webp","rA_left4":"rA_left4.webp","rA_right1":"rA_right1.webp","rA_right2":"rA_right2.webp","rA_right3":"rA_right3.webp","rA_right4":"rA_right4.webp","rS_back1":"rS_back1.webp","rS_back2":"rS_back2.webp","rS_back3":"rS_back3.webp","rS_back4":"rS_back4.webp","rS_front1":"rS_front1.webp","rS_front2":"rS_front2.webp","rS_front3":"rS_front3.webp","rS_front4":"rS_front4.webp","rS_left1":"rS_left1.webp","rS_left2":"rS_left2.webp","rS_left3":"rS_left3.webp","rS_left4":"rS_left4.webp","rS_right1":"rS_right1.webp","rS_right2":"rS_right2.webp","rS_right3":"rS_right3.webp","rS_right4":"rS_right4.webp","reward_autumn":"reward_autumn.webp","reward_spring":"reward_spring.webp","reward_summer":"reward_summer.webp","reward_winter":"reward_winter.webp","rkids_back1":"rkids_back1.webp","rkids_back2":"rkids_back2.webp","rkids_back3":"rkids_back3.webp","rkids_back4":"rkids_back4.webp","rkids_front1":"rkids_front1.webp","rkids_front2":"rkids_front2.webp","rkids_front3":"rkids_front3.webp","rkids_front4":"rkids_front4.webp","rkids_left1":"rkids_left1.webp","rkids_left2":"rkids_left2.webp","rkids_left3":"rkids_left3.webp","rkids_left4":"rkids_left4.webp","rkids_right1":"rkids_right1.webp","rkids_right2":"rkids_right2.webp","rkids_right3":"rkids_right3.webp","rkids_right4":"rkids_right4.webp","shop_bakery_autumn":"shop_bakery_autumn.webp","shop_bakery_spring":"shop_bakery_spring.webp","shop_bakery_summer":"shop_bakery_summer.webp","shop_bakery_winter":"shop_bakery_winter.webp","shop_clothes_autumn":"shop_clothes_autumn.webp","shop_clothes_spring":"shop_clothes_spring.webp","shop_clothes_summer":"shop_clothes_summer.webp","shop_clothes_winter":"shop_clothes_winter.webp","shop_restaurant_autumn":"shop_restaurant_autumn.webp","shop_restaurant_spring":"shop_restaurant_spring.webp","shop_restaurant_summer":"shop_restaurant_summer.webp","shop_restaurant_winter":"shop_restaurant_winter.webp","shop_stationery_autumn":"shop_stationery_autumn.webp","shop_stationery_spring":"shop_stationery_spring.webp","shop_stationery_summer":"shop_stationery_summer.webp","shop_stationery_winter":"shop_stationery_winter.webp","shop_veggie_autumn":"shop_veggie_autumn.webp","shop_veggie_spring":"shop_veggie_spring.webp","shop_veggie_summer":"shop_veggie_summer.webp","shop_veggie_winter":"shop_veggie_winter.webp","sign_home":"sign_home.png","strip_autumn":"strip_autumn.webp","strip_spring":"strip_spring.webp","strip_summer":"strip_summer.webp","strip_winter":"strip_winter.webp","town_autumn":"town_autumn.webp","town_spring":"town_spring.webp","town_summer":"town_summer.webp","town_winter":"town_winter.webp","ui_arrow":"ui_arrow.png","ui_basket_btn":"ui_basket_btn.png","ui_check":"ui_check.png","ui_lock":"ui_lock.png","ui_quest_panel":"ui_quest_panel.png","ui_ribbon":"ui_ribbon.png","ui_stamp":"ui_stamp.png"};
 const IMG = n => 'assets/' + (FILES[n] || n);
 
 /* ============ 데이터 ============ */
@@ -498,6 +526,11 @@ function tone(f,dur=.12,type='square',vol=.06,delay=0){
     o.type=type;o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
     o.connect(g).connect(ac.destination);o.start(t);o.stop(t+dur);}catch(e){}
 }
+/* 대사 소리로 읽어 주기 (기기 음성) */
+let koVoice=null;
+function pickVoice(){ try{ const v=speechSynthesis.getVoices().filter(x=>/^ko/i.test(x.lang)); koVoice=v.find(x=>/yuna|female|여|Google/i.test(x.name))||v[0]||null; }catch(e){} }
+try{ pickVoice(); speechSynthesis.onvoiceschanged=pickVoice; }catch(e){}
+function speak(t){ if(muted||!t) return; try{ speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(String(t).replace(/[~…]/g,' ')); u.lang='ko-KR'; if(koVoice) u.voice=koVoice; u.rate=.95; u.pitch=1.1; speechSynthesis.speak(u); }catch(e){} }
 const sfx = {
   tap(){tone(880,.08,'square',.05)}, type(){tone(520+Math.random()*80,.03,'square',.025)},
   go(){[523,659,784,1047].forEach((f,i)=>tone(f,.14,'square',.05,i*.09))},
@@ -506,7 +539,7 @@ const sfx = {
   pop(){tone(660,.06,'square',.05);tone(990,.09,'square',.05,.05)},
   coin(i=0){tone(1319,.08,'square',.05,i*.14);tone(1976,.14,'square',.05,i*.14+.07)},
 };
-$('#mute').onclick=()=>{ muted=!muted; $('#mute').textContent=muted?'×':'♪'; BGM.mute(muted); };
+$('#mute').onclick=()=>{ muted=!muted; if(muted){ try{ speechSynthesis.cancel(); }catch(e){} } $('#mute').textContent=muted?'×':'♪'; BGM.mute(muted); };
 /* ============ 배경음악 (코드로 연주하는 8비트 음악, 파일 없음) ============ */
 const BGM = (()=>{
   const NOTE={C:0,'C#':1,Db:1,D:2,'D#':3,Eb:3,E:4,F:5,'F#':6,Gb:6,G:7,'G#':8,Ab:8,A:9,'A#':10,Bb:10,B:11};
@@ -530,13 +563,16 @@ const BGM = (()=>{
         G2 . D3 . G2 . D3 . | C3 . G3 . C3 . G3 . | D3 . A3 . D3 . A3 . | G2 . D3 . G2 . . .`}]},
   };
   for(const s of Object.values(SONGS)) s.voices.forEach(v=>{ v.notes=parse(v.seq); v.total=v.notes.reduce((a,b)=>a+b.len,0); });
-  let master=null, cur=null, timer=null, gen=0, on=false;
+  let master=null, cur=null, timer=null, gen=0, on=false, yielded=false;
+  const myId=Math.random().toString(36).slice(2); let bc=null;
+  try{ bc=new BroadcastChannel('simbu-bgm'); bc.onmessage=e=>{ if(e.data&&e.data.id!==myId){ yielded=true; stop(); } }; }catch(e){}
+  const claim=()=>{ yielded=false; try{ bc&&bc.postMessage({id:myId}); }catch(e){} };
   const ctx=()=>{ ac=ac||new (window.AudioContext||window.webkitAudioContext)(); if(!master){ master=ac.createGain(); master.gain.value=muted?0:1; master.connect(ac.destination); } return ac; };
   function note(v,f,t,d){ const o=ac.createOscillator(), g=ac.createGain(); o.type=v.type; o.frequency.value=f;
     g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(v.vol,t+.015); g.gain.setValueAtTime(v.vol*.8,t+Math.max(.03,d*.6)); g.gain.linearRampToValueAtTime(0,t+d*.95);
     o.connect(g).connect(master); o.start(t); o.stop(t+d); }
   function play(name){
-    if(name===cur && timer) return; stop(); cur=name; if(!on||!name) return;
+    if(name===cur && timer) return; stop(); cur=name; if(!on||!name||yielded||document.hidden) return;
     try{ ctx(); }catch(e){ return; }
     const s=SONGS[name], spb=60/s.bpm*s.step, my=++gen;
     const st=s.voices.map(v=>({v,i:0,t:ac.currentTime+.15}));
@@ -550,9 +586,9 @@ const BGM = (()=>{
   let want='town';
   return {
     go(id){ want=SCREEN[id]||want; if(on) play(want); },
-    start(){ if(on) return; on=true; play(want); },   // 첫 터치 때 시작 (브라우저 자동재생 제한)
+    start(){ claim(); if(on){ if(!timer) play(want); return; } on=true; play(want); },   // 화면을 만지면 이 화면이 음악을 가져와요   // 첫 터치 때 시작 (브라우저 자동재생 제한)
     mute(m){ if(master) master.gain.setTargetAtTime(m?0:1,ac.currentTime,.05); },
-    pause(p){ if(!ac) return; try{ p?ac.suspend():ac.resume(); }catch(e){} },
+    pause(p){ if(p){ stop(); } else if(on){ claim(); cur=null; play(want); } if(!ac) return; try{ p?ac.suspend():ac.resume(); }catch(e){} },
   };
 })();
 /* ---- iPad·iPhone 소리 잠금 해제 ----
@@ -571,9 +607,11 @@ function unlockAudio(){
     const buf=ac.createBuffer(1,1,22050), src=ac.createBufferSource(); src.buffer=buf; src.connect(ac.destination); src.start(0);
   }catch(e){}
   try{ if(!silentEl){ silentEl=new Audio(SILENT); silentEl.loop=true; silentEl.setAttribute('playsinline',''); } if(silentEl.paused) silentEl.play().catch(()=>{}); }catch(e){}
+  try{ if(!window.__ttsUnlocked){ window.__ttsUnlocked=1; const u=new SpeechSynthesisUtterance(' '); u.volume=0; speechSynthesis.speak(u); } }catch(e){}
   BGM.start();
 }
 ['touchend','click','pointerup','keydown'].forEach(ev=>document.addEventListener(ev,unlockAudio,{capture:true,passive:true}));
+window.addEventListener('pagehide',()=>BGM.pause(true));
 document.addEventListener('visibilitychange',()=>{ BGM.pause(document.hidden); if(document.hidden){ silentEl&&silentEl.pause(); } });
 
 
@@ -653,12 +691,13 @@ class Walker{
     this.img.style.height=H+'px'; if(this.sh) Object.assign(this.sh.style,{width:H*.75+'px',height:H*.12+'px'}); this.x=0;this.y=0; this.stand('front'); }
   set(n){ this.img.src=IMG(n); }
   stand(d='front'){ this.set(this.fr(d,1)); }
-  pose(n){ this.set('kidsact_'+n); }
+  pose(n){ this.set(this.act ? this.act[n] : 'kidsact_'+n); }
   place(x,y){ this.x=x;this.y=y; Object.assign(this.el.style,{left:x+'px',top:y+'px',zIndex:Math.round(y)}); }
   show(on){ this.el.style.display=on?'':'none'; this.el.style.opacity=1; this.el.style.transform=''; }
   async walk(pts,speed=.42){
-    let dir='front';
+    let dir='front'; this.abort=false; this.walking=true; this.done=[[this.x,this.y]];
     for(const [tx,ty] of pts){
+      if(this.abort) break;
       const sx=this.x,sy=this.y,dx=tx-sx,dy=ty-sy,dist=Math.hypot(dx,dy); if(dist<2) continue;
       dir = Math.abs(dx)>Math.abs(dy)*0.8 ? (dx<0?'left':'right') : (dy<0?'back':'front');
       const dur=dist/speed,t0=performance.now(); let lastF=-1;
@@ -666,9 +705,10 @@ class Walker{
         const e=now-t0,t=Math.min(1,e/dur),f=Math.floor(e/150)%4;
         if(f!==lastF){ lastF=f; this.set(this.fr(dir,f+1)); if(f%2===0) sfx.step(); }
         const x=sx+dx*t,y=sy+dy*t; this.place(x,y); this.feet&&this.feet(x,y);
-        t<1?requestAnimationFrame(step):res(); }; requestAnimationFrame(step); });
+        (t<1&&!this.abort)?requestAnimationFrame(step):res(); }; requestAnimationFrame(step); });
+      this.done.push([this.x,this.y]);
     }
-    this.stand(dir==='back'?'back':'front'); return dir;
+    this.walking=false; this.stand(dir==='back'?'back':'front'); return this.abort?'abort':dir;
   }
   async vanish(){ await this.el.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.6) translateY(-20px)'}],{duration:400,fill:'forwards'}).finished; }
   async appear(){ this.show(true); await this.el.animate([{opacity:0,transform:'scale(.6)'},{opacity:1,transform:'scale(1)'}],{duration:350,fill:'forwards'}).finished; this.el.getAnimations().forEach(a=>a.cancel()); }
@@ -689,7 +729,7 @@ const tSay = (t,ms) => say($('#tBubble'), tKids.x, tKids.y-172, t, ms);
 const kSay = (t,ms) => { hide($('#oBubble')); const ox=S.shop?SHOPS[S.shop].owner[0]:1672; say($('#sBubble'), sKids.x, sKids.y-300, t, ms, sKids.x<ox ? ox-70 : 1672); };
 
 /* ============ 1. 메인 ============ */
-$('#startBtn').onclick=async()=>{ if(S.busy)return; if(isOff()){ sfx.nope(); S.busy=true; await goTo('offscr'); S.busy=false; return; } S.busy=true; sfx.go(); S.coins=0; S.plays=0; updateCoins(); await goTo('house'); S.busy=false; startHouse(); };
+$('#startBtn').onclick=async()=>{ if(S.busy)return; if(isOff()){ sfx.nope(); S.busy=true; await goTo('offscr'); S.busy=false; return; } S.busy=true; sfx.go(); S.coins=0; S.plays=0; updateCoins(); await goHouse(); };
 
 /* ============ 2. 집: 심부름 받기 ============ */
 function pickErrand(){ const pool=ITEMS.filter(i=>i.id!==S.lastId); const it=pool[Math.floor(Math.random()*pool.length)]; S.lastId=it.id; return it; }
@@ -703,9 +743,11 @@ async function startHouse(){
   icon2.style.display=it2?'block':'none'; if(it2) icon2.src=IMG('item_'+it2.id); txt.className=it2?'two':'';
   await wait(500); icon.className='show';
   const line = it2 ? `${it.name} ${it.count}${josa(it.count,'이랑','랑')} ${it2.name} ${it2.count} 사다 줄래?` : `${it.name} ${it.count} 사다 줄래?`;
+  S.dadLine=line; speak(line);
   for(const ch of line){ txt.textContent+=ch; if(ch!==' ')sfx.type(); await wait(it2?55:70); }
   await wait(250); go.classList.add('show');
 }
+$('#dadSpeak').onclick=()=>{ sfx.tap(); speak(S.dadLine); };
 $('#goBtn').onclick=async()=>{ if(S.busy)return; S.busy=true; sfx.go(); await goTo('town', ()=>tKids.show(false)); S.busy=false; enterTown('home'); };
 
 /* ============ 3. 마을 ============ */
@@ -756,8 +798,8 @@ async function enterTown(from){
   if(S.mode==='gift') tSay('선물가게에 가 보자!',2600);
   else if(S.mode==='return') tSay('이제 집으로 가자!',2600);
   else tSay(S.gotIds.length ? `이제 ${it.name} 사러 가자!` : S.errands.length>1 ? `${it.name}${josa(it.name,'이랑','랑')} ${S.errands[1].name}, 어디서 팔까?` : `${it.name} 파는 가게가 어디지?`,3000);
-  if(S.mode==='errand') setTimeout(maybeFriend, 3200);
-  S.busy=false; armTownHint(S.mode==='errand'?8000:2500);
+  if(S.mode==='errand') maybeFriend(3100);   // 친구는 바로 나타나고, 말은 자매 말이 끝난 뒤에
+  S.busy=false; armTownHint(S.mode==='errand'?(FR?12000:8000):2500);
 }
 function wiggle(el){ el.classList.remove('wiggle'); void el.offsetWidth; el.classList.add('wiggle'); }
 async function onTownClick(key,el){
@@ -773,10 +815,13 @@ async function onTownClick(key,el){
   }
   if(!ok){ if(key!=='home') wiggle(el); sfx.nope(); tSay(msg,2600); armTownHint(); return; }
   S.busy=true; clearTimeout(hintTimer); $('#tArrow').className='arrow px'; hide($('#tBubble'));
-  await tKids.walk(routeTo(key));
+  S.toShop=true;
+  const res=await tKids.walk(routeTo(key));
+  S.toShop=false;
+  if(res==='abort'){ return; }   // 돌발 이벤트를 눌러서 멈췄어요
   await tKids.vanish();
   hide($('#frBubble'));
-  if(key==='home' && S.mode==='gift'){ await goTo('house'); S.busy=false; startHouse(); }
+  if(key==='home' && S.mode==='gift'){ await goHouse(); }
   else if(key==='home'){ await goTo('reward', setupReward); startReward(); }
   else if(key==='gift'){ await goTo('giftshop', ()=>{ renderPlays(); $('#gMom').style.display='none'; }); enterGiftShop(true); }
   else { await goTo('shop', ()=>setupShop(key)); enterShop(key); }
@@ -794,7 +839,7 @@ function hideShopArrow(){ clearTimeout(shopHint); $('#sArrow').className='arrow 
 
 function setupShop(key){
   const sh=SHOPS[key]; S.shop=key; S.phase=sh.menu?'menu':'pick'; S.menuPick=null; S.busy=true;
-  $('#shopBg').src=IMG(sh.bg);
+  $('#shopBg').src=IMG(`shop_${key}_${WX.season}`);
   // 물건 자리
   const w=$('#prods'); w.innerHTML='';
   if(!sh.menu) for(const [id,x,y,ww,hh] of sh.prods){
@@ -924,26 +969,28 @@ const closeModal=()=>$('#modal').classList.remove('show');
 const ACT = {
   close: closeModal,
   town: async()=>{ closeModal(); enterTown('gift'); },
-  more: async()=>{ closeModal(); await goTo('house'); startHouse(); },
+  more: async()=>{ closeModal(); S.busy=true; await goHouse(); },
   giftback: async()=>{ closeModal(); S.busy=true; await backToGift(); },
 };
 
 /* ============ 5. 용돈 ============ */
 function setupReward(){
+  const r=RW(); Object.assign($('#rwItem').style,{left:r.item[0]+'px',top:r.item[1]+'px'}); Object.assign($('#rwItem2').style,{left:(r.item[0]+60)+'px',top:(r.item[1]+50)+'px'}); Object.assign($('#rwGlow').style,{left:(r.coin[0]-115)+'px',top:(r.coin[1]-115)+'px'});
   $('#rwItem').src=IMG('item_'+S.errands[0].id); const e2=S.errands[1]; $('#rwItem2').style.display=e2?'block':'none'; if(e2) $('#rwItem2').src=IMG('item_'+e2.id); $('#stampOv').style.display='none';
   $('#rwText').textContent=''; $('#moreBtn').classList.remove('show'); $('#giftBtn').classList.remove('show');
   $('#rwCoins').innerHTML=''; $('#rwGlow').getAnimations().forEach(a=>a.cancel()); $('#rwGlow').style.opacity=0;
 }
 async function startReward(){
   S.busy=true;
-  const two=S.errands.length>1, n=1+Math.floor(Math.random()*3)+(two?1:0); LOG.errand();
+  const two=S.errands.length>1, n=1+Math.floor(Math.random()*3)+(two?1:0); LOG.errand(); seasonTick();
   const cw=$('#rwCoins'); $('#rwGlow').style.opacity=1;
   $('#rwGlow').animate([{transform:'scale(.6)',opacity:.4},{transform:'scale(1.05)',opacity:1},{transform:'scale(1)',opacity:1}],{duration:600,fill:'forwards'});
   const OFF={1:[[0,0]],2:[[-28,10],[28,-10]],3:[[-32,18],[0,-28],[34,14]],4:[[-34,16],[-8,-30],[22,-6],[40,26]]}[n];
   const coins=OFF.map(([dx,dy])=>{ const c=document.createElement('img'); c.src=IMG('coin_star'); c.className='rwCoin px';
-    c.style.left=(1001-29+dx)+'px'; c.style.top=(399-29+dy)+'px'; cw.appendChild(c); return c; });
+    c.style.left=(RW().coin[0]-29+dx)+'px'; c.style.top=(RW().coin[1]-29+dy)+'px'; cw.appendChild(c); return c; });
   await wait(300);
   for(let i=0;i<coins.length;i++){ coins[i].animate([{opacity:0,transform:'scale(.2)'},{opacity:1,transform:'scale(1.2)'},{opacity:1,transform:'scale(1)'}],{duration:350,fill:'forwards'}); sfx.coin(); await wait(260); }
+  speak(two?'두 개나 사 왔구나! 보너스 용돈이야.':'고마워! 용돈이야.');
   for(const ch of (two?'두 개나 사 왔구나! 보너스 용돈이야.':'고마워! 용돈이야.')){ $('#rwText').textContent+=ch; if(ch!==' ')sfx.type(); await wait(65); }
   await wait(300);
   // 동전이 지갑(오른쪽 위)으로
@@ -960,7 +1007,7 @@ async function startReward(){
   $('#moreBtn').classList.add('show'); await wait(150); $('#giftBtn').classList.add('show');
   S.busy=false;
 }
-$('#moreBtn').onclick=async()=>{ if(S.busy)return; S.busy=true; sfx.go(); await goTo('house'); S.busy=false; startHouse(); };
+$('#moreBtn').onclick=async()=>{ if(S.busy)return; S.busy=true; sfx.go(); await goHouse(); };
 $('#giftBtn').onclick=async()=>{ if(S.busy)return; S.busy=true; sfx.go(); S.mode='gift'; S.got=false; await goTo('town', ()=>tKids.show(false)); S.busy=false; enterTown('home'); };
 
 
@@ -1009,7 +1056,8 @@ function fxSparkle(scr,x,y,n=6){
 const shuffle = a => { a=[...a]; for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
 
 /* 선물가게 안 자매(손잡고 걷기 4방향) */
-const gKids = new Walker($('#gKids'), 250, null, (d,f)=>`gkids_${d}${f}`);
+const gKids = new Walker($('#gKids'), 250, null, (d,f)=>`kids_${d}${f}`);
+gKids.mom=false;
 const KID_HOME=[836,905];
 const gSay = (t,ms=2400) => say($('#gBubble'), gKids.x, gKids.y-262, t, ms);
 const lSay = (t,ms=2400) => say($('#lBubble'), 1065, 112, t, ms);
@@ -1039,7 +1087,7 @@ function needCoins(n){
   $('#gsErrand').style.display='flex'; return false;
 }
 $('#gsExit').onclick=async()=>{ if(S.busy)return; S.busy=true; sfx.tap(); await gKids.walk([[836,1150]]); await goTo('town', ()=>tKids.show(false)); enterTown('gift'); };
-$('#gsErrand').onclick=async()=>{ if(S.busy)return; S.busy=true; sfx.go(); await goTo('house'); S.busy=false; startHouse(); };
+$('#gsErrand').onclick=async()=>{ if(S.busy)return; S.busy=true; sfx.go(); await goHouse(); };
 
 /* ---- 카드 고르기: 아직 없는 카드 중 랜덤 3장 ---- */
 $('#gsCard').onclick=async()=>{ if(S.busy)return; sfx.tap(); S.busy=true; await kidsTo('card'); S.busy=false; openPicker(); };
@@ -1215,8 +1263,8 @@ function parentGate(go){
 
 /* ---- 별사탕 한 봉지 (동전 2개) ---- */
 $('#gsCandy').onclick=async()=>{ if(S.busy)return; if(!needCoins(GAME_PRICE))return; S.busy=true; sfx.tap(); await kidsTo('candy'); spendCoins(GAME_PRICE); S.plays++; renderPlays(); await wait(300); startCandy(); };
-const BAG={x0:372,x1:668,y0:482,y1:708}, CANDY_COL=['pink','yellow','blue','green','purple'];
-const EQ_Y=565, BTN_Y=852, KID_L=[195,96], KID_R=[1480,150], MOUTH_L=[205,300], MOUTH_R=[1478,318], HAND_R=[1470,392];
+const BAG={x0:470,x1:1090,y0:408,y1:540}, CANDY_COL=['pink','yellow','blue','green','purple'];
+const EQ_Y=262, BTN_Y=692, BTN_X=[414,741,1072], KID_L=[200,275], KID_R=[1305,285], MOUTH_L=[205,425], MOUTH_R=[1295,440], HAND_R=[1240,500];
 function bagSpots(n,group,groups){
   // 봉지 안에 줄 맞춰 놓기 (덧셈은 왼쪽/오른쪽 두 무리) — 개수에 맞게 크기를 줄여요
   const mid=(BAG.x0+BAG.x1)/2, gx0 = groups===2 ? (group? mid+8 : BAG.x0) : BAG.x0, gx1 = groups===2 ? (group? BAG.x1 : mid-8) : BAG.x1;
@@ -1229,7 +1277,7 @@ function bagSpots(n,group,groups){
 }
 function addStar(color,x,y,s){ const im=document.createElement('img'); im.src=IMG('candy_'+color); im.className='star'; Object.assign(im.style,{left:x+'px',top:y+'px',width:s+'px'}); $('#cStars').appendChild(im); return im; }
 // 두 자리 숫자는 숫자 타일 두 장을 붙여서 보여줘요
-const numHTML=(v,s)=>String(v).split('').map(d=>`<img src="${IMG('num_'+d)}" style="width:${s}px;margin:0 ${-s*0.05}px" alt="">`).join('');
+const numHTML=(v,s)=>String(v).split('').map(d=>`<img src="${IMG('num_'+d)}" style="width:${s}px;margin:0 ${-s*0.04}px" alt="">`).join('');
 const ntile=(v,x,y,s,cls='')=>`<img class="ntile ${cls}" src="${IMG(v==null?'num_blank':'num_'+v)}" style="left:${x}px;top:${y}px;width:${s}px" alt="">`;
 async function startCandy(){
   const add=Math.random()<.5; let a,b,ans;
@@ -1241,13 +1289,13 @@ async function startCandy(){
     $('#cStars').innerHTML=''; $('#cBtns').innerHTML=''; $('#cDone').style.display='none'; hide($('#cBubble')); hide($('#cBubble2'));
     $('#cQ').textContent = add ? '모두 몇 개일까?' : '봉지에 몇 개 남았을까?';
     // 식 배치: 숫자 칸 폭에 맞춰 가운데 정렬
-    const T=86, dw=d=>String(d).length*T*0.9, parts=[[dw(a),'n',a],[60,'op'],[dw(b),'n',b],[60,'eq'],[2*T*0.9,'ans']], G=18;
-    let x=1225-(parts.reduce((t,p)=>t+p[0],0)+G*4)/2, html='';
+    const T=58, dw=d=>String(d).length*T*0.92, parts=[[dw(a),'n',a],[42,'op'],[dw(b),'n',b],[42,'eq'],[2*T*0.92,'ans']], G=10;
+    let x=836-(parts.reduce((t,p)=>t+p[0],0)+G*4)/2, html='';
     for(const [w,k,v] of parts){ const cx=x+w/2;
       if(k==='n') html+=`<div class="nbtn" style="left:${cx}px;top:${EQ_Y}px;pointer-events:none">${numHTML(v,T)}</div>`;
-      else if(k==='op') html+=`<img class="ntile" src="${IMG(add?'op_plus':'op_minus')}" style="left:${cx}px;top:${EQ_Y}px;width:60px" alt="">`;
-      else if(k==='eq') html+=`<img class="ntile" src="${IMG('op_equals')}" style="left:${cx}px;top:${EQ_Y}px;width:60px" alt="">`;
-      else { S.ansX=cx; html+=`<div id="cAnsBox" style="left:${cx}px;top:${EQ_Y}px"><img src="${IMG('num_blank')}" style="width:${T}px;margin:0 ${-T*0.05}px" alt=""><img src="${IMG('num_blank')}" style="width:${T}px;margin:0 ${-T*0.05}px" alt=""></div>`; }
+      else if(k==='op') html+=`<img class="ntile" src="${IMG(add?'op_plus':'op_minus')}" style="left:${cx}px;top:${EQ_Y}px;width:42px" alt="">`;
+      else if(k==='eq') html+=`<img class="ntile" src="${IMG('op_equals')}" style="left:${cx}px;top:${EQ_Y}px;width:42px" alt="">`;
+      else { S.ansX=cx; html+=`<div id="cAnsBox" style="left:${cx}px;top:${EQ_Y}px"><img src="${IMG('num_blank')}" style="width:${T}px;margin:0 ${-T*0.04}px" alt=""><img src="${IMG('num_blank')}" style="width:${T}px;margin:0 ${-T*0.04}px" alt=""></div>`; }
       x+=w+G; }
     $('#cEqn').innerHTML=html;
   });
@@ -1272,7 +1320,7 @@ async function startCandy(){
   }
   // 숫자 타일 버튼 세 개
   const opts=new Set([ans]); for(const v of shuffle([ans-2,ans-1,ans+1,ans+2].filter(v=>v>=10&&v<=20))){ if(opts.size<3) opts.add(v); }
-  [...opts].sort((x,y)=>x-y).forEach((v,i)=>{ const el=document.createElement('div'); el.className='nbtn'; el.style.left=(560+i*276)+'px'; el.style.top=BTN_Y+'px'; el.innerHTML=numHTML(v,120); el.onclick=()=>onNum(v,el); $('#cBtns').appendChild(el);
+  [...opts].sort((x,y)=>x-y).forEach((v,i)=>{ const el=document.createElement('div'); el.className='nbtn'; el.style.left=BTN_X[i]+'px'; el.style.top=BTN_Y+'px'; el.style.width='270px'; el.style.height='76px'; el.innerHTML=numHTML(v,64); el.onclick=()=>onNum(v,el); $('#cBtns').appendChild(el);
     el.animate([{transform:'translate(-50%,-50%) scale(.3)',opacity:0},{transform:'translate(-50%,-50%) scale(1)',opacity:1}],{duration:300,delay:i*100,fill:'backwards',easing:'cubic-bezier(.3,1.6,.5,1)'}); });
 }
 async function onNum(v,el){
@@ -1286,10 +1334,10 @@ async function onNum(v,el){
     return;
   }
   cd.done=true; document.querySelectorAll('#cStars .cnt').forEach(x=>x.remove());
-  $('#cAnsBox').innerHTML=numHTML(v,86); $('#cAnsBox').animate([{transform:'translate(-50%,-50%) scale(.4)'},{transform:'translate(-50%,-50%) scale(1.15)'},{transform:'translate(-50%,-50%)'}],{duration:350});
+  $('#cAnsBox').innerHTML=numHTML(v,58); $('#cAnsBox').animate([{transform:'translate(-50%,-50%) scale(.4)'},{transform:'translate(-50%,-50%) scale(1.15)'},{transform:'translate(-50%,-50%)'}],{duration:350});
   [784,988,1175,1568].forEach((f,i)=>tone(f,.14,'square',.05,i*.09));
   cd.stars.forEach(st=>{ st.classList.remove('countable'); st.onclick=null; st.animate([{transform:'translate(-50%,-50%) scale(1)'},{transform:'translate(-50%,-70%) scale(1.15)'},{transform:'translate(-50%,-50%) scale(1)'}],{duration:450}); });
-  fxSparkle('candy',520,595,10);
+  fxSparkle('candy',780,475,10);
   say($('#cBubble'),...KID_L,`딩동댕! ${v}개!`,1800);
   await wait(1700);
   // 두 자매가 하나씩 맛봐요
@@ -1313,7 +1361,7 @@ $('#cDone').onclick=async()=>{ if(S.busy)return; sfx.tap(); S.busy=true; await b
 /* ---- 장난감 낚시 (동전 2개) ---- */
 $('#gsFish').onclick=async()=>{ if(S.busy)return; if(!needCoins(GAME_PRICE))return; S.busy=true; sfx.tap(); await kidsTo('fish'); spendCoins(GAME_PRICE); S.plays++; renderPlays(); await wait(300); startFishing(); };
 const FISH=[{n:'red',face:1,w:150},{n:'blue',face:-1,w:122},{n:'green',face:-1,w:140}];
-const POOLC=[836,660], POOL_RX=600, BOB=[836,590];
+const POOLC=[836,655], POOL_RX=640, BOB=[836,590];
 let fishRAF=null;
 function fSay(t,ms=1800){ say($('#fBubble'),836,470,t,ms); }
 function setBobber(dy,op=1){ $('#bobber').style.transform=`translateY(${dy}px)`; $('#bobber').style.opacity=op; $('#fLine').style.height=(BOB[1]-560+560+dy+4)+'px'; }
@@ -1370,7 +1418,7 @@ $('#fishing').addEventListener('pointerdown',e=>{
   else if(F.phase==='approach'||F.phase==='hold') fSay('아직이야! 찌가 쏙 들어갈 때 눌러!',1400);
 });
 // 결과 화면: 보내주신 그림 + 그림 속 '선물가게로' 버튼 자리
-const CATCH={goldfish:{bg:'bg_catch_goldfish',hit:[548,798,560,112]}, puffer:{bg:'bg_catch_puffer',hit:[575,822,520,104]}, boot:{bg:'bg_catch_boot',hit:[600,800,470,112]}};
+const CATCH_NAME={goldfish:'금붕어를 건졌어!',puffer:'복어를 건졌어!',boot:'낡은 장화를 건졌어! 하하'};
 async function catchFish(){
   const F=S.fish; F.phase='caught'; clearTimeout(F.biteT); $('#biteBanner').classList.remove('flash');
   const r=Math.random(), kind = r<.5?'goldfish':r<.85?'puffer':'boot';
@@ -1379,26 +1427,28 @@ async function catchFish(){
   $('#bobber').animate([{transform:'translateY(0)'},{transform:'translateY(-420px)'}],{duration:500,easing:'ease-in',fill:'forwards'});
   await wait(550);
   S.busy=true;
-  await goTo('catch', ()=>{ const c=CATCH[kind]; $('#catchBg').src=IMG(c.bg); const [x,y,w,h]=c.hit; Object.assign($('#catchBack').style,{left:x+'px',top:y+'px',width:w+'px',height:h+'px'}); $('#bobber').getAnimations().forEach(a=>a.cancel()); });
+  await goTo('catch', ()=>{ $('#catchBg').src=IMG(`catch_${kind}_${WX.season}`); $('#catchTitle').textContent=CATCH_NAME[kind]; $('#bobber').getAnimations().forEach(a=>a.cancel()); });
   sfx.ding(); S.busy=false;
 }
 $('#catchBack').onclick=async()=>{ if(S.busy)return; sfx.tap(); S.busy=true; S.fish=null; await backToGift(); };
 $('#fBack').onclick=async()=>{ if(S.busy)return; sfx.tap(); S.busy=true; if(S.fish) clearTimeout(S.fish.biteT); S.fish=null; await backToGift(); };
 
 /* ---- 엄마가 찾으러 와요 (한 번 들어와서 놀이 3번) ---- */
-const momFr=(d,f)=> d==='back'?`mom_back${f}` : d==='right'?`mom_right${f}` : `mom_left${f}`;
+const momFr=(d,f)=>{ const p=(()=>{ try{ return WX.season==='winter'; }catch(e){ return false; } })()?'momw_':'mom_'; return d==='back'?`${p}back${f}` : d==='right'?`${p}right${f}` : `${p}left${f}`; };
 const gMom = new Walker($('#gMom'), 330, null, momFr);
 async function momEvent(){
   S.busy=true; await wait(400);
   gSay('재밌다~ 이제 뭐 할까?',1600); await wait(1500);
   gMom.show(true); gMom.place(1800,925);
   await gMom.walk([[1300,925]],.28);
-  gMom.set('mom_call'); sfx.ding();
+  gMom.set(WX.season==='winter'?'momw_call':'mom_call'); sfx.ding(); speak('얘들아~ 여기 있었구나!');
   say($('#mBubble'),1300,590,'얘들아~ 여기 있었구나!',2200); gKids.stand('front'); await wait(1900);
-  gMom.set('mom_reach'); gSay('엄마다!',1400); await wait(1400);
+  gMom.set(WX.season==='winter'?'momw_reach':'mom_reach'); gSay('엄마다!',1400); await wait(1400);
   await goTo('mom'); S.busy=false;
+  if(WX.season!=='spring') speak($('#momText').textContent);
 }
 const tMom = new Walker($('#tMom'), 205, null, momFr);
+$('#momBtn').onclick=()=>$('#momGo').onclick();
 $('#momGo').onclick=async()=>{
   if(S.busy)return; S.busy=true; sfx.go(); S.plays=0; S.mode='homeTogether';
   await goTo('town', ()=>{ tKids.show(false); tMom.show(false); $('#feet').innerHTML=''; updateQuest(); });
@@ -1410,7 +1460,7 @@ $('#momGo').onclick=async()=>{
   await goTo('homeway', ()=>{ tMom.show(false); });
   sfx.ding(); S.busy=false;
 };
-$('#hwMore').onclick=async()=>{ if(S.busy)return; S.busy=true; sfx.go(); await goTo('house'); S.busy=false; startHouse(); };
+$('#hwMore').onclick=async()=>{ if(S.busy)return; S.busy=true; sfx.go(); await goHouse(); };
 
 /* ---- 엔딩: 모은 카드 좌라락 → 집으로 → 다 같이 잠들어요 ---- */
 const ED_SLOTS=[[388,425,-11],[568,372,-6],[745,342,-2],[935,345,3],[1105,372,8],[1283,440,13]];
@@ -1499,18 +1549,64 @@ $('#optLog').onclick=()=>{ sfx.tap(); showLog(); };
 $('#offParent').onclick=()=>{ if(S.busy)return; sfx.tap(); parentGate(async()=>{ S.busy=true; await goTo('options', ()=>{ resetOptions(); renderOffBtn(); }); S.busy=false; }); };
 
 /* ---- 계절과 날씨 ---- */
-const SEASON = (()=>{ const m=new Date().getMonth()+1; return m>=3&&m<=5?'spring':m>=6&&m<=8?'summer':m>=9&&m<=11?'autumn':'winter'; })();
 // 비는 무작위: 날짜마다 정해져서 하루 동안은 같아요 (겨울엔 비 대신 눈)
-const RAIN = SEASON!=='winter' && (()=>{ let h=0; for(const c of todayKey()) h=(h*31+c.charCodeAt(0))>>>0; return h%100 < 30; })();
-const WX = {season:SEASON, rain:RAIN};
+/* ---- 계절: 처음엔 무작위, 심부름 3~4번마다 봄→여름→가을→겨울. 앱을 다시 열어도 이어져요 ---- */
+const SEASONS=['spring','summer','autumn','winter'], SEASON_KO={spring:'봄',summer:'여름',autumn:'가을',winter:'겨울'};
+let SZ = store.get('season', null);
+if(!SZ || SZ.i==null){ SZ={i:Math.floor(Math.random()*4), n:0, need:3+Math.floor(Math.random()*2), pending:false}; trySet('season',SZ); }
+const WX = {season:SEASONS[SZ.i], rain:false};
+function seasonTick(){ SZ.n++; if(SZ.n>=SZ.need) SZ.pending=true; trySet('season',SZ); }
+// 집 배경·실내 옷·용돈 위치 (봄은 원래 그림이라 대화창이 그려져 있어요)
+const RW = () => WX.season==='spring' ? {coin:[1001,399], item:[1066,362]} : {coin:[1068,300], item:[1085,350]};
+const frPre = () => (WX.season==='spring'||WX.season==='summer') ? 'frS_' : 'frL_';
+function applySeason(){
+  const se=WX.season;
+  document.querySelectorAll('.sbg').forEach(im=>{ const n=`${im.dataset.sk}_${se}`; if(!im.src.endsWith(FILES[n])) im.src=IMG(n); });
+  document.querySelectorAll('#house,#reward').forEach(x=>x.classList.toggle('season-on', se!=='spring'));
+  $('#momGo').style.display = se==='spring' ? '' : 'none';
+  $('#momText').style.display = se==='spring' ? 'none' : 'block'; $('#momBtn').style.display = se==='spring' ? 'none' : 'flex';
+  // 실내(가게) 자매 옷
+  const ind = {spring:['kids_',null], summer:['kS_','aS_'], autumn:['kA_','aA_'], winter:['kW_','aW_']}[se];
+  sKids.fr=(d,f)=>`${ind[0]}${d}${f}`;
+  sKids.act = ind[1] ? {'01':ind[1]+'put','10':ind[1]+'pay','11':ind[1]+'recv','06':ind[1]+'bye'} : null;
+  gKids.fr = (d,f)=>`${ind[0]}${d}${f}`;
+  applyWeather();
+  // 이번 계절 그림만 미리 받아 둬요
+  Object.keys(FILES).filter(k=>k.endsWith('_'+se)||k.startsWith(ind[0])||(ind[1]&&k.startsWith(ind[1]))).forEach(k=>{ new Image().src=IMG(k); });
+}
+// 새 심부름: 계절이 바뀔 차례면 계절 장면을 먼저 보여줘요
+async function goHouse(){
+  S.busy=true;
+  if(SZ.pending){
+    const from=WX.season; SZ.i=(SZ.i+1)%4; SZ.n=0; SZ.need=3+Math.floor(Math.random()*2); SZ.pending=false; trySet('season',SZ);
+    WX.season=SEASONS[SZ.i];
+    await seasonScene(from, WX.season);
+  }
+  WX.rain = WX.season!=='winter' && Math.random()<0.3;
+  await goTo('house', applySeason); S.busy=false; startHouse();
+}
+async function seasonScene(from,to){
+  const k=SEASON_KO[to], line=`벌써 ${k}${josa(k,'이','가')} 왔네! 오늘도 심부름 부탁해~`;
+  await goTo('seasonScr', ()=>{ $('#ssOld').src=IMG('strip_'+from); $('#ssNew').src=IMG('strip_'+to); $('#ssNew').style.opacity=0; $('#ssOld').style.opacity=1;
+    $('#ssTitle').textContent=`${k}${josa(k,'이','가')} 왔어요!`; $('#ssDad').textContent=''; $('#ssNext').style.display='none'; });
+  await wait(500);
+  $('#ssOld').animate([{opacity:1},{opacity:0}],{duration:1600,fill:'forwards'});
+  await $('#ssNew').animate([{opacity:0,transform:'scale(1.05)'},{opacity:1,transform:'scale(1)'}],{duration:1600,fill:'forwards'}).finished;
+  $('#ssNew').style.opacity=1; [523,659,784,1047].forEach((f,i)=>tone(f,.16,'square',.05,i*.12));
+  $('#ssTitle').animate([{transform:'translateX(-50%) scale(.6)'},{transform:'translateX(-50%) scale(1.1)'},{transform:'translateX(-50%) scale(1)'}],{duration:400});
+  $('#ssDad').textContent='아빠: '+line; speak(line);
+  await wait(900); $('#ssNext').style.display='flex';
+  await new Promise(r=>{ $('#ssNext').onclick=()=>{ sfx.tap(); r(); }; setTimeout(r,9000); });
+}
 let wxTimers=[];
 function applyWeather(){
   wxTimers.forEach(clearInterval); wxTimers=[];
   const box=$('#wx'); box.innerHTML='';
-  $('#townBg').src = IMG(WX.season==='winter' ? 'bg_town_winter' : 'bg_town');
   $('#wxTint').style.display = WX.rain ? 'block' : 'none';
-  if(WX.rain){ tKids.fr=(d,f)=>`rkids_${d}${f}`; tKids.img.style.height='240px'; }
-  else if(WX.season==='winter'){ tKids.fr=(d,f)=>`wkids_${d}${f}`; tKids.img.style.height='190px'; }
+  if(WX.rain){ const rp={spring:'rkids_',summer:'rS_',autumn:'rA_'}[WX.season]||'rkids_'; tKids.fr=(d,f)=>`${rp}${d}${f}`; tKids.img.style.height='192px'; }
+  else if(WX.season==='winter'){ tKids.fr=(d,f)=>`kW_${d}${f}`; tKids.img.style.height='174px'; }
+  else if(WX.season==='summer'){ tKids.fr=(d,f)=>`kS_${d}${f}`; tKids.img.style.height='165px'; }
+  else if(WX.season==='autumn'){ tKids.fr=(d,f)=>`kA_${d}${f}`; tKids.img.style.height='165px'; }
   else { tKids.fr=(d,f)=>`kids_${d}${f}`; tKids.img.style.height='165px'; }
   const fall=(name,n,o)=>{ for(let i=0;i<n;i++){ const p=document.createElement('img'); p.src=IMG(name); p.className='petal px'; box.appendChild(p);
     const run=()=>{ const x0=Math.random()*1900-150, dur=o.dur[0]+Math.random()*(o.dur[1]-o.dur[0]), sw=o.dir!=null?o.dir:o.sway*(Math.random()-.3), rot=o.rot*(Math.random()*2-1);
@@ -1526,40 +1622,49 @@ function applyWeather(){
   else if(WX.season==='winter'){ fall('fx_snow',30,{dur:[6000,11000],sway:160,rot:360,size:[24,42]}); fall('fx_snowball',24,{dur:[5000,9000],sway:120,rot:0,size:[14,24]}); }
   else if(WX.season==='autumn'){ fall('fx_leaf_maple',12,{dur:[7000,12000],sway:260,rot:540,size:[26,40]}); fall('fx_leaf_brown',10,{dur:[7000,12000],sway:260,rot:540,size:[16,26]}); }
   else if(WX.season==='spring'){ fall('fx_petal',14,{dur:[7000,13000],sway:180,rot:540,size:[16,30]}); }
-  else { fall('fx_petal',5,{dur:[9000,14000],sway:180,rot:540,size:[14,22]}); }
+  else { fall('fx_leaf_maple',0,{dur:[1,2],sway:0,rot:0,size:[1,1]}); }
 }
-const wxBanner = () => WX.rain ? '비 오는 날! 우산 쓰고 출발!' : WX.season==='winter' ? '눈 오는 날! 마을로 출발!' : '마을로 출발!';
+const wxBanner = () => WX.rain ? '비 오는 날! 우산 쓰고 출발!' : WX.season==='winter' ? '눈 오는 날! 마을로 출발!' : `${SEASON_KO[WX.season]} 마을로 출발!`;
 
 /* ---- 동네 친구 ---- */
 const FRIENDS = [
-  {img:'friend_cat', thanks:'friend_cat', item:'lost_ball', ask:'냐옹~ 내 공이 없어졌어. 찾아 줄래?', bye:'냐옹! 고마워~ 이거 받아!', h:150},
-  {img:'friend_ask', thanks:'friend_thanks', item:'lost_hat', ask:'내 모자를 잃어버렸어… 찾아 줄래?', bye:'찾았다! 고마워~ 이거 받아!', h:170},
-  {img:'friend_ask', thanks:'friend_thanks', item:'lost_bunny', ask:'내 토끼 인형 어디 갔지? 같이 찾아 줘!', bye:'와, 토끼 인형이다! 이거 받아!', h:170},
+  {img:'catask', thanks:'catjoy', item:'lost_ball', ask:'냐옹~ 내 공이 없어졌어. 찾아 줄래?', bye:'냐옹! 고마워~ 이거 받아!', h:150},
+  {img:'ask', thanks:'joy', item:'lost_hat', ask:'내 모자를 잃어버렸어… 찾아 줄래?', bye:'찾았다! 고마워~ 이거 받아!', h:170},
+  {img:'ask', thanks:'joy', item:'lost_bunny', ask:'내 토끼 인형 어디 갔지? 같이 찾아 줘!', bye:'와, 토끼 인형이다! 이거 받아!', h:170},
 ];
 const FRIEND_AT=[590,830], LOST_SPOTS=[[470,470],[1205,470],[560,930],[1110,930],[700,505],[975,505]];
 let FR=null;
 function friendSay(t,ms=3000){ say($('#frBubble'),FRIEND_AT[0],FRIEND_AT[1]-(FR?FR.f.h:160)-10,t,ms); }
-function maybeFriend(){
+function maybeFriend(sayAt=450){
   if(S.mode!=='errand' || S.friendTried || FR) return;
   S.friendTried=true;
   if(Math.random()>0.4) return;
   const f=FRIENDS[Math.floor(Math.random()*FRIENDS.length)], spot=LOST_SPOTS[Math.floor(Math.random()*LOST_SPOTS.length)];
   const fe=$('#friend'), fi=$('#friend img'), li=$('#lostItem');
-  fi.src=IMG(f.img); fi.style.height=f.h+'px'; Object.assign(fe.style,{left:FRIEND_AT[0]+'px',top:FRIEND_AT[1]+'px',display:'block',zIndex:FRIEND_AT[1]});
+  fi.src=IMG(frPre()+f.img); fi.style.height=f.h+'px'; Object.assign(fe.style,{left:FRIEND_AT[0]+'px',top:FRIEND_AT[1]+'px',display:'block',zIndex:FRIEND_AT[1]});
   li.src=IMG(f.item); Object.assign(li.style,{left:(spot[0]-38)+'px',top:(spot[1]-38)+'px',display:'block'});
   FR={f,spot};
   fe.animate([{opacity:0,transform:'translateY(30px)'},{opacity:1,transform:'none'}],{duration:400});
-  setTimeout(()=>{ if(FR) friendSay(f.ask,3400); },450);
+  setTimeout(()=>{ if(FR){ hide($('#tBubble')); friendSay(f.ask,3400); speak(f.ask); } },sayAt);
 }
 function clearFriend(){ FR=null; $('#friend').style.display='none'; $('#lostItem').style.display='none'; hide($('#frBubble')); }
-$('#friend').onclick=()=>{ if(!FR) return; sfx.tap(); friendSay(FR.f.ask,3000); };
+// 가게로 걸어가던 중에 이벤트를 누르면: 멈추고 마을 가운데로 돌아와요
+async function stopForFriend(){
+  if(!S.toShop || !tKids.walking) return false;
+  tKids.abort=true; while(tKids.walking) await wait(30);
+  const back=tKids.done.slice(0,-1).reverse(); await tKids.walk(back.length?back:[SPOT]); tKids.stand('front');
+  return true;
+}
+$('#friend').onclick=async()=>{ if(!FR) return; sfx.tap(); if(await stopForFriend()){ S.busy=false; armTownHint(6000); } friendSay(FR.f.ask,3000); };
 $('#lostItem').onclick=async()=>{
-  if(!FR || S.busy) return; S.busy=true; const f=FR.f, li=$('#lostItem');
+  if(!FR) return;
+  if(S.busy){ if(!(await stopForFriend())) return; }
+  S.busy=true; const f=FR.f, li=$('#lostItem');
   sfx.ding(); fxSparkle('town',FR.spot[0],FR.spot[1],8);
-  if(WX.season==='winter' && !WX.rain){ tKids.img.src=IMG('wact_cheer'); }
+  if(!WX.rain){ tKids.img.src=IMG('cheer_'+WX.season); }
   await li.animate([{transform:'none'},{transform:`translate(${FRIEND_AT[0]-FR.spot[0]}px,${FRIEND_AT[1]-60-FR.spot[1]}px) scale(.8)`}],{duration:700,easing:'ease-in-out',fill:'forwards'}).finished;
   li.style.display='none'; li.getAnimations().forEach(a=>a.cancel());
-  $('#friend img').src=IMG(f.thanks); friendSay(f.bye,2600);
+  $('#friend img').src=IMG(frPre()+f.thanks); friendSay(f.bye,2600);
   $('#friend').animate([{transform:'translateY(0)'},{transform:'translateY(-18px)'},{transform:'translateY(0)'}],{duration:400,iterations:2});
   await wait(700);
   // 동전 1개가 지갑으로
@@ -1593,7 +1698,7 @@ async function stampBoard(){
     if(pool.length){
       const c=pool[Math.floor(Math.random()*pool.length)]; owned.push(c.id); trySet('owned',owned); LOG.card();
       const el=cardEl(c,836-105,96,210,290,26); $('#stampCard').appendChild(el);
-      if(WX.season==='winter'){ const k=document.createElement('img'); k.src=IMG('wact_holdcard'); Object.assign(k.style,{position:'absolute',left:'1330px',top:'470px',height:'340px'}); $('#stampCard').appendChild(k); }
+      { const k=document.createElement('img'); k.src=IMG('card_'+WX.season); Object.assign(k.style,{position:'absolute',left:'1200px',top:'490px',height:'320px'}); $('#stampCard').appendChild(k); }
       el.animate([{transform:'scale(.2) rotate(-20deg)',opacity:0},{transform:'scale(1.08)',opacity:1,offset:.7},{transform:'none'}],{duration:700});
       fxSparkle('reward',836,320,12); [523,659,784,1047,1319].forEach((f,i)=>tone(f,.16,'square',.05,i*.1));
       msg=`깜짝 카드! ${c.name} 카드를 받았어!`;
@@ -1607,6 +1712,7 @@ async function stampBoard(){
 }
 
 /* 테스트용 */
+window.__T5={goHouse,seasonScene,applySeason,WX,setupReward,startReward,enterShop,setupShop};
 window.__T4={WX,applyWeather,maybeFriend,stampBoard,LOG,isOff};
 
 /* ============ 2차(개인용): 구글 시트 원격 제어 · 놀이 기록 · 드라이브 카드 · 앱 설치 ============ */
@@ -1700,17 +1806,17 @@ if(REMOTE){
 // 앱 설치·자동 업데이트 (GitHub Pages 같은 https 주소에서만)
 if('serviceWorker' in navigator && location.protocol==='https:'){ navigator.serviceWorker.register('sw.js').catch(()=>{}); }
 
-applyWeather();
+applySeason();
 if(isOff()){ document.querySelectorAll('.screen').forEach(x=>x.classList.toggle('on',x.id==='offscr')); }
 /* 미리 불러오기 */
-const PRE=['bg_house','bg_town','bg_town_winter','bg_stamp','bg_off','bg_reward',...Object.values(SHOPS).map(s=>s.bg)];
+const PRE=['bg_stamp','bg_off','bg_title'];
 let left=PRE.length+1; const done=()=>{ if(--left<=0){ const l=$('#loading'); if(!l||l.dataset.gone)return; l.dataset.gone=1; l.style.opacity=0; setTimeout(()=>l.remove(),400);} };
 PRE.forEach(n=>{ const i=new Image(); i.onload=i.onerror=done; i.src=IMG(n); });
 try{ document.fonts.load("40px Kid").then(done,done); }catch(e){ done(); }
 setTimeout(()=>{ left=1; done(); }, 6000);
-['kids_','kidsact_'].forEach(p=>Object.keys(FILES).filter(k=>k.startsWith(p)).forEach(k=>{ new Image().src=IMG(k); }));
 
-window.__T={S,updateQuest,itemById,startCandy,startFishing,startQuiz,allCards,openAlbum,momEvent,enterGiftShop,goTo}; // 테스트용
+
+window.__T={S,updateQuest,itemById,startCandy,startFishing,startQuiz,allCards,openAlbum,momEvent,enterGiftShop,goTo,enterTown,stampBoard}; // 테스트용
 }
 </script>
 </body>
